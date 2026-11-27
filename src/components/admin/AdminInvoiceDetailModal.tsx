@@ -371,7 +371,7 @@ export default function AdminInvoiceDetailModal({
               <div className="flex items-center justify-between text-sm">
                 <span style={{ color: "var(--color-text-muted)" }}>
                   {language === "es" ? "Impuesto" : "Tax"}
-                  {invoice.taxRate ? ` (${invoice.taxRate}%)` : ""}
+                  {invoice.taxRate ? ` (${Math.round(invoice.taxRate * 100)}%)` : ""}
                 </span>
                 <span style={{ color: "var(--color-text-secondary)" }}>
                   {formatPrice(invoice.taxAmount)}

@@ -312,7 +312,7 @@ export default function PaymentModal({
                         <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 4 }}>
                           <span style={{ fontSize: 13, color: "var(--color-text-muted)" }}>
                             {language === "es" ? "Impuesto" : "Tax"}
-                            {invoice.taxRate ? ` (${invoice.taxRate}%)` : ""}
+                            {invoice.taxRate ? ` (${Math.round(invoice.taxRate * 100)}%)` : ""}
                           </span>
                           <span style={{ fontSize: 13, color: "var(--color-text-secondary)" }}>
                             {formatPrice(invoice.taxAmount)}

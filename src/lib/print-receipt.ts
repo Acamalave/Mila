@@ -103,7 +103,7 @@ function buildReceiptHtml(data: ReceiptData): string {
     );
   }
   if (typeof invoice.taxAmount === "number" && invoice.taxAmount > 0) {
-    const rate = invoice.taxRate ? ` (${invoice.taxRate}%)` : "";
+    const rate = invoice.taxRate ? ` (${Math.round(invoice.taxRate * 100)}%)` : "";
     totalsRows.push(
       `<tr><td>ITBMS${rate}</td><td class="price">${esc(formatPrice(invoice.taxAmount))}</td></tr>`
     );
