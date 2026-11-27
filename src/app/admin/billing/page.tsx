@@ -19,6 +19,7 @@ import Avatar from "@/components/ui/Avatar";
 import InvoiceFormModal from "@/components/admin/InvoiceFormModal";
 import DeleteConfirmModal from "@/components/admin/DeleteConfirmModal";
 import AdminInvoiceDetailModal from "@/components/admin/AdminInvoiceDetailModal";
+import DateRepairTool from "@/components/admin/DateRepairTool"; // TEMP: corrección de fechas de una sola vez
 import { fadeInUp, staggerContainer } from "@/styles/animations";
 import {
   DollarSign,
@@ -523,6 +524,10 @@ export default function AdminBillingPage() {
             {t("admin", "commissions")}
           </span>
         </button>
+        {/* TEMP: herramienta de corrección de fechas de una sola vez — quitar luego */}
+        <div className="ml-auto">
+          <DateRepairTool />
+        </div>
       </motion.div>
 
       {view === "invoices" && (
