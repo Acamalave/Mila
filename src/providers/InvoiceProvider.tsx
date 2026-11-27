@@ -65,13 +65,25 @@ export function isValidTransition(from: string, to: string): boolean {
   return VALID_TRANSITIONS[from]?.includes(to) ?? false;
 }
 
-// Strip `undefined` so Firestore doesn't reject the merge write
-function dropUndefined<T extends Record<string, unknown>>(obj: T): Record<string, unknown> {
-  const out: Record<string, unknown> = {};
-  for (const [k, v] of Object.entries(obj)) {
-    if (v !== undefined) out[k] = v;
+// Strip `undefined` so Firestore doesn't reject the merge write. Recurses into
+// arrays and nested objects — e.g. an invoice item whose stylistId was cleared
+// to `undefined` would otherwise make Firestore throw on the whole write, so
+// un-assigning an item's stylist never synced. `null` is preserved on purpose:
+// it's how a field (like stylistId) is explicitly cleared through a merge.
+function deepDropUndefined(value: unknown): unknown {
+  if (Array.isArray(value)) return value.map(deepDropUndefined);
+  if (value !== null && typeof value === "object") {
+    const out: Record<string, unknown> = {};
+    for (const [k, v] of Object.entries(value as Record<string, unknown>)) {
+      if (v !== undefined) out[k] = deepDropUndefined(v);
+    }
+    return out;
   }
-  return out;
+  return value;
+}
+
+function dropUndefined<T extends Record<string, unknown>>(obj: T): Record<string, unknown> {
+  return deepDropUndefined(obj) as Record<string, unknown>;
 }
 
 export function InvoiceProvider({ children }: { children: ReactNode }) {

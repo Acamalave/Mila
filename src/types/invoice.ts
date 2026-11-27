@@ -13,7 +13,9 @@ export type PaymentMethod = "card" | "counter" | "yappy" | "cubo" | "cash";
 export interface Invoice {
   id: string;
   bookingId?: string;
-  stylistId?: string;
+  // `null` marca "Sin asignar" de forma explícita, para que al editar se pueda
+  // limpiar el responsable (un merge no borra un campo omitido).
+  stylistId?: string | null;
   clientId: string;
   clientName: string;
   serviceId?: string;

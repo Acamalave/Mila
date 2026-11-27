@@ -262,7 +262,10 @@ export default function InvoiceFormModal({
       ...(description.trim() ? { description: description.trim() } : {}),
       ...(lineItems.length > 0 ? { items: lineItems } : {}),
       ...(dueDate ? { dueDate } : {}),
-      ...(invoiceStylistId ? { stylistId: invoiceStylistId } : {}),
+      // Siempre se incluye el responsable; al dejar "Sin asignar" se envía null
+      // para que el merge LIMPIE el estilista anterior en vez de conservarlo.
+      // (La atribución de comisión recae en el estilista de cada item.)
+      stylistId: invoiceStylistId || null,
       // Preserve existing fields if editing
       ...(invoice?.bookingId ? { bookingId: invoice.bookingId } : {}),
       ...(invoice?.sentAt ? { sentAt: invoice.sentAt } : {}),
