@@ -255,7 +255,10 @@ export default function InvoiceFormModal({
       taxAmount,
       taxRate,
       status,
-      date: localIsoDate(),
+      // Al editar, preservar la fecha original de la venta — re-estamparla a
+      // hoy movería la comisión de quincena (se agrupa por esta fecha). Solo
+      // se estampa la fecha de hoy al crear una factura nueva.
+      date: invoice?.date ?? localIsoDate(),
       ...(description.trim() ? { description: description.trim() } : {}),
       ...(lineItems.length > 0 ? { items: lineItems } : {}),
       ...(dueDate ? { dueDate } : {}),
